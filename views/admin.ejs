@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>后台管理 - 后台管理系统</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="admin-page">
+  <header class="header">
+    <div class="container">
+      <div class="logo">
+        <h1>⚙️ 后台管理</h1>
+      </div>
+      <div class="header-right">
+        <span class="welcome">欢迎, <%= user.username %></span>
+        <div class="header-actions">
+          <a href="/home" class="btn btn-secondary">返回首页</a>
+          <a href="/settings" class="btn btn-secondary">个人设置</a>
+          <button id="logoutBtn" class="btn btn-danger">退出登录</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="admin-nav">
+    <div class="container">
+      <button id="navUsers" class="nav-item active">账号管理</button>
+      <button id="navConfig" class="nav-item">首页文案配置</button>
+    </div>
+  </nav>
+
+  <main class="main">
+    <div class="container">
+      <section id="sectionUsers" class="section active">
+        <div class="section-header">
+          <h2>账号列表</h2>
+          <button id="addUserBtn" class="btn btn-primary">新增账号</button>
+        </div>
+
+        <div class="search-bar">
+          <input type="text" id="searchUsername" placeholder="按用户名搜索" class="search-input">
+          <select id="filterRole" class="search-select">
+            <option value="">全部角色</option>
+            <option value="admin">管理员</option>
+            <option value="user">普通用户</option>
+          </select>
+          <select id="filterStatus" class="search-select">
+            <option value="">全部状态</option>
+            <option value="enabled">启用</option>
+            <option value="disabled">禁用</option>
+          </select>
+          <button id="searchBtn" class="btn btn-secondary">搜索</button>
+        </div>
+
+        <div class="table-container">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>用户名</th>
+                <th>角色</th>
+                <th>状态</th>
+                <th>创建时间</th>
+                <th>最近登录</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="userTableBody">
+              <tr>
+                <td colspan="7" class="loading">加载中...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="pagination" id="pagination"></div>
+      </section>
+
+      <section id="sectionConfig" class="section">
+        <div class="config-card">
+          <div class="card-header">
+            <h2>首页文案配置</h2>
+          </div>
+          <div class="card-body">
+            <div class="form-group">
+              <label for="homeMessage">首页展示文案</label>
+              <textarea id="homeMessageTextarea" rows="4" placeholder="请输入首页展示文案" required></textarea>
+              <span class="error-message" id="homeMessageError"></span>
+            </div>
+            <div class="form-group">
+              <label>最后修改人</label>
+              <span id="configUpdatedBy"></span>
+            </div>
+            <div class="form-group">
+              <label>最后修改时间</label>
+              <span id="configUpdatedAt"></span>
+            </div>
+            <button id="saveConfigBtn" class="btn btn-primary">保存配置</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© 2024 后台管理系统</p>
+    </div>
+  </footer>
+
+  <div id="modal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="modalTitle">弹窗标题</h3>
+        <button id="modalClose" class="modal-close">×</button>
+      </div>
+      <div class="modal-body" id="modalBody">
+        <!-- 弹窗内容 -->
+      </div>
+      <div class="modal-footer">
+        <button id="modalCancel" class="btn btn-secondary">取消</button>
+        <button id="modalConfirm" class="btn btn-primary">确定</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>

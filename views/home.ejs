@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>首页 - 后台管理系统</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="home-page">
+  <header class="header">
+    <div class="container">
+      <div class="logo">
+        <h1>🏠 系统首页</h1>
+      </div>
+      <div class="header-right">
+        <span class="welcome">欢迎, <%= user.username %></span>
+        <div class="header-actions">
+          <% if (user.role === 'admin') { %>
+          <a href="/admin" class="btn btn-primary">后台管理</a>
+          <% } %>
+          <a href="/settings" class="btn btn-secondary">个人设置</a>
+          <button id="logoutBtn" class="btn btn-danger">退出登录</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="container">
+      <div class="home-message-card">
+        <div class="card-header">
+          <h2>📢 系统公告</h2>
+        </div>
+        <div class="card-body">
+          <p id="homeMessage">加载中...</p>
+          <div class="message-meta">
+            <span id="updatedBy"></span>
+            <span id="updatedAt"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="user-info-card">
+        <div class="card-header">
+          <h2>👤 用户信息</h2>
+        </div>
+        <div class="card-body">
+          <div class="info-item">
+            <label>用户名</label>
+            <span><%= user.username %></span>
+          </div>
+          <div class="info-item">
+            <label>角色</label>
+            <span><%= user.role === 'admin' ? '管理员' : '普通用户' %></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© 2024 后台管理系统</p>
+    </div>
+  </footer>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>
